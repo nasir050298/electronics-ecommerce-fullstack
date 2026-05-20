@@ -1,0 +1,11 @@
+import express from 'express';
+import { createOrder, getMyOrders, getOrders, getOrder, updateOrderStatus, cancelOrder } from '../controllers/orderController.js';
+import { protect, admin } from '../middleware/authMiddleware.js';
+const router = express.Router();
+router.post('/', createOrder);
+router.get('/my-orders', protect, getMyOrders);
+router.get('/', protect, admin, getOrders);
+router.get('/:id', protect, getOrder);
+router.put('/:id/status', protect, admin, updateOrderStatus);
+router.put('/:id/cancel', protect, cancelOrder);
+export default router;
